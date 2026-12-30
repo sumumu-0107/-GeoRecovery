@@ -26,18 +26,18 @@ footer{border-top:1px solid #c7d6d3;padding-bottom:38px}
 @media(max-width:800px){section,.more{display:flex;flex-direction:column;gap:20px;align-items:stretch;padding:30px 0}.more div{order:-1}#frame{width:min(100%,48vh);max-height:none}.stats b{font-size:21px}.stats{gap:9px}nav{gap:8px}nav b{font-size:18px}}
 </style></head>
 <body><main>
-<nav><b>GeoRecovery</b><div class="row"><span>Shiming Gao</span><a href="Portfolio.pdf">Portfolio PDF</a><a href="analysis/earth_engine.js">Earth Engine code</a></div></nav>
+<nav><b>GeoRecovery</b><div class="row"><span>Shiming Gao</span><a href="Portfolio.pdf">Portfolio PDF</a><a href="Report.pdf">Technical report</a><a href="analysis/earth_engine.js">Earth Engine code</a></div></nav>
 <section><div>
 <div class="tag">Attica, Greece &nbsp; / &nbsp; Sentinel-2 &nbsp; / &nbsp; 2024–2026</div>
 <h1>After the fire in Attica</h1>
 <p>How much vegetation returned after the August 2024 wildfire? I mapped the burn perimeter northeast of Athens and tracked vegetation greenness over the next two summers.</p>
 <div class="row stats"><div><b>107 km²</b>Mapped burn</div><div><b>93.58%</b>Perimeter IoU</div><div><b>+33.93 pp</b>Recovery area share</div></div>
 <small>01 &nbsp; / &nbsp; Compare burn indices</small>
-<p>Drag the divider to compare dNBR and RBR. Switching indices changed the high-severity share by about 21 percentage points. Changing image dates shifted it by less than 0.3 points.</p>
+<p>Drag the divider to compare dNBR and RBR. Switching indices changed the high-severity share by about 21 percentage points. Changing dates, cloud filtering and compositing together shifted it by less than 0.30 points.</p>
 <button id="med" aria-pressed="true">Period medians</button> <button id="dates" aria-pressed="false">2 &amp; 17 Aug 2024</button>
 <p id="info" aria-live="polite">High severity &nbsp; <b>21.24% dNBR</b> &nbsp; / &nbsp; <b>0.33% RBR</b></p>
 <div class="legend"><span><i style="--sw:#ffdc83"></i>Low</span><span><i style="--sw:#ff9c44"></i>Moderate-low</span><span><i style="--sw:#d94e2f"></i>Moderate-high</span><span><i style="--sw:#881831"></i>High</span><span><i style="--sw:#919da8"></i>Unclassified</span></div>
-<a href="maps/Map06_Severity_Sensitivity_OSM.pdf">View all four maps ↗</a>
+<a href="maps/Map06_Severity_Sensitivity_OSM.pdf">View all four maps ↗</a><p>On the median images, RBR classified 53,453 of the 54,277 high dNBR cells as moderate-high. This comparison shows how the rules affect the map. Field accuracy remains unverified.</p>
 </div>
 <figure><div id="frame"><img id="right" src="assets/B.png" alt="RBR burn severity"><img id="left" src="assets/A.png" alt="dNBR burn severity"><span>dNBR</span><span id="rb">RBR</span><div id="divider"></div><input type="range" min="0" max="100" value="50" aria-label="Visible percentage of dNBR map"></div>
 <figcaption>255,559 common cells · 20 m grid · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption></figure></section>

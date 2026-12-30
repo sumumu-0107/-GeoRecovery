@@ -4,7 +4,7 @@
 
 How much vegetation greenness returned after the August 2024 Varnavas fire? Across 101.01 km² with sufficient initial NDVI loss, the share of land that regained at least half of that loss rose from **11.76% in 2025 to 45.69% in 2026**.
 
-[Download the portfolio](Portfolio.pdf) · [Burn perimeter comparison](maps/Map01_Patch_Review.pdf) · [Four-map comparison](maps/Map06_Severity_Sensitivity_OSM.pdf) · [Python checks](analysis/verify.py)
+[Portfolio · 5 pages](Portfolio.pdf) · [Technical report · 13 pages](Report.pdf) · [Burn perimeter comparison](maps/Map01_Patch_Review.pdf) · [Four-map comparison](maps/Map06_Severity_Sensitivity_OSM.pdf) · [Python checks](analysis/verify.py)
 
 ![Burn severity across Attica with class areas and thresholds](assets/Map03.jpg)
 
@@ -25,7 +25,9 @@ Twenty patches outside reference coverage (0.3304 km²) were excluded from scori
 | Period medians | 21.24% | 0.33% | −20.91 pp |
 | 2 and 17 August | 21.53% | 0.27% | −21.26 pp |
 
-With median composites, 53,453 of 54,277 high dNBR cells fell into the moderate-high RBR class. Changing dates and compositing affected the high share by less than 0.30 percentage points for each index. The test holds the 20 m grid and comparison area fixed. The paper used a 10 m grid and its own footprint.
+With median composites, 53,453 of 54,277 high dNBR cells fell into the moderate-high RBR class. Changing the dates, cloud filtering and compositing together affected the high share by less than 0.30 percentage points for each index. The test holds the 20 m grid and comparison area fixed. The paper used a 10 m grid and its own footprint.
+
+The original 23.53% falls to 21.24% when the comparison is restricted to common coverage. On that same footprint, the RBR rules reduce the share to 0.33%. The experiment tests sensitivity to classification choices. It cannot determine which map better represents field damage. Recovery by severity still uses the original dNBR groups. See [report pages 11–13](Report.pdf#page=11) and [portfolio page 5](Portfolio.pdf#page=5).
 
 [Class distribution](maps/Fig07_Severity_Sensitivity.pdf) · [Scenario statistics](data/08_dNBR_RBR_Comparison.csv) · [Cell transitions](data/Map06/Transitions.csv)
 
