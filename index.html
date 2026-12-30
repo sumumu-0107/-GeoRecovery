@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoRecovery · Shiming Gao</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f36;background:#fafaf6;font:16px/1.58 system-ui,sans-serif}
+main{width:min(1160px,91%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav,footer{padding:21px 0;border-bottom:1px solid #c7d6d3;font-size:14px}nav b{font-size:20px;letter-spacing:-.7px}a{color:#006452;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+section{display:grid;grid-template-columns:1fr .93fr;gap:6%;padding:44px 0;align-items:center}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.045em;margin:.32em 0}
+h1{font-size:clamp(42px,5vw,71px)}h2{font-size:clamp(34px,3.8vw,52px)}p{max-width:57ch;color:#42575c}
+small,.tag{font:700 12px/1.5 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#006953}
+.stats{border-block:1px solid #becfca;margin:26px 0;padding:16px 0;font-size:13px}.stats b{display:block;color:#006953;font-size:26px}
+button{color:#0c554c;border:1px solid #acc3ba;padding:10px 15px;border-radius:4px;font:600 14px system-ui;background:transparent;cursor:pointer}
+button[aria-pressed=true]{background:#075a4d;color:white}button:hover{border-color:#075a4d}
+#info{font-size:14px;margin:12px 0}figure{margin:0}
+#frame{position:relative;overflow:hidden;--pct:50%;background:#dfedeb;aspect-ratio:121/161;width:min(100%,51vh);margin:auto;max-width:100%}
+#frame img{position:absolute;width:100%;height:100%;object-fit:fill}#left{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+#divider{position:absolute;left:var(--pct);top:0;bottom:0;border-left:2px solid white;box-shadow:0 0 4px #20353370;pointer-events:none}
+#divider:after{content:'↔';position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);background:#143b38;color:white;border:2px solid white;border-radius:50%;width:40px;height:40px;text-align:center;line-height:36px;font-size:23px}
+#frame input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}
+#frame:focus-within{outline:3px solid #008875}#frame span{position:absolute;top:12px;left:10px;background:#fffef6ed;padding:4px 9px;font-weight:700;font-size:13px}#frame #rb{left:auto;right:10px;top:auto;bottom:10px}
+figcaption{font-size:12px;text-align:center;color:#43595b;margin-top:8px}.legend{display:flex;flex-wrap:wrap;gap:8px 13px;font-size:12px;margin:20px 0}
+i{display:inline-block;width:11px;height:11px;background:var(--sw);margin-right:5px}
+.more{border-top:1px solid #bdceca;grid-template-columns:1.2fr 1fr}.more img{width:100%;display:block}
+footer{border-top:1px solid #c7d6d3;padding-bottom:38px}
+@media(max-width:800px){section,.more{display:flex;flex-direction:column;gap:20px;align-items:stretch;padding:30px 0}.more div{order:-1}#frame{width:min(100%,48vh);max-height:none}.stats b{font-size:21px}.stats{gap:9px}nav{gap:8px}nav b{font-size:18px}}
+</style></head>
+<body><main>
+<nav><b>GeoRecovery</b><div class="row"><span>Shiming Gao</span><a href="Portfolio.pdf">Portfolio PDF</a><a href="analysis/earth_engine.js">Earth Engine code</a></div></nav>
+<section><div>
+<div class="tag">Attica, Greece &nbsp; / &nbsp; Sentinel-2 &nbsp; / &nbsp; 2024–2026</div>
+<h1>After the fire in Attica</h1>
+<p>How much vegetation returned after the August 2024 wildfire? I mapped the burn perimeter northeast of Athens and tracked vegetation greenness over the next two summers.</p>
+<div class="row stats"><div><b>107 km²</b>Mapped burn</div><div><b>93.58%</b>Perimeter IoU</div><div><b>+33.93 pp</b>Recovery area share</div></div>
+<small>01 &nbsp; / &nbsp; Compare burn indices</small>
+<p>Drag the divider to compare dNBR and RBR. Switching indices changed the high-severity share by about 21 percentage points. Changing image dates shifted it by less than 0.3 points.</p>
+<button id="med" aria-pressed="true">Period medians</button> <button id="dates" aria-pressed="false">2 &amp; 17 Aug 2024</button>
+<p id="info" aria-live="polite">High severity &nbsp; <b>21.24% dNBR</b> &nbsp; / &nbsp; <b>0.33% RBR</b></p>
+<div class="legend"><span><i style="--sw:#ffdc83"></i>Low</span><span><i style="--sw:#ff9c44"></i>Moderate-low</span><span><i style="--sw:#d94e2f"></i>Moderate-high</span><span><i style="--sw:#881831"></i>High</span><span><i style="--sw:#919da8"></i>Unclassified</span></div>
+<a href="maps/Map06_Severity_Sensitivity_OSM.pdf">View all four maps ↗</a>
+</div>
+<figure><div id="frame"><img id="right" src="assets/B.png" alt="RBR burn severity"><img id="left" src="assets/A.png" alt="dNBR burn severity"><span>dNBR</span><span id="rb">RBR</span><div id="divider"></div><input type="range" min="0" max="100" value="50" aria-label="Visible percentage of dNBR map"></div>
+<figcaption>255,559 common cells · 20 m grid · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption></figure></section>
+<section class="more"><img src="assets/recovery.webp" alt="NDVI recovery distribution for 2025 and 2026"><div><small>02 &nbsp; / &nbsp; Vegetation recovery</small><h2>More land regained half its lost greenness</h2><p>Across 101.01 km² with initial NDVI loss above 0.05, the share recovering at least half the loss grew from 11.76% to 45.69%. The increase persisted across four thresholds. Greenness alone cannot establish whether the original forest returned.</p><a href="data/07_Sensitivity_Analysis.csv">Threshold data ↗</a></div></section>
+<section class="more"><a href="maps/Map01_Patch_Review.pdf"><img src="assets/Map01.jpg" alt="Map of Copernicus EMS and Sentinel-2 agreement"></a><div><small>03 &nbsp; / &nbsp; Spatial validation</small><h2>Where did the maps disagree?</h2><p>Twenty patches fell outside Copernicus EMS coverage. I excluded them from scoring and kept three unresolved patches within coverage. The 93.58% overlap measures agreement on burned extent. It cannot verify severity in the field.</p><a href="maps/Map01_Patch_Review.pdf">Inspect the boundary comparison ↗</a></div></section>
+<footer>Shiming Gao &nbsp; / &nbsp; Geoinformatics Engineering <a href="analysis/METHODS.md">Methods and sources</a><a href="analysis/verify.py">Python checks</a></footer>
+</main><script>
+const byId=id=>document.getElementById(id);
+const range=document.querySelector('input');
+range.oninput=()=>byId('frame').style.setProperty('--pct',range.value+'%');
+function change(d){
+ byId('med').setAttribute('aria-pressed',String(!d));
+ byId('dates').setAttribute('aria-pressed',String(d));
+ byId('left').src=d?'assets/C.png':'assets/A.png';
+ byId('right').src=d?'assets/D.png':'assets/B.png';
+ byId('info').innerHTML='High severity &nbsp; <b>'+(d?'21.53':'21.24')+'% dNBR</b> &nbsp; / &nbsp; <b>'+(d?'0.27':'0.33')+'% RBR</b>';
+}
+byId('med').onclick=()=>change(false);
+byId('dates').onclick=()=>change(true);
+</script></body></html>
